@@ -1,0 +1,18 @@
+# Frontend dependencies and build output
+node_modules/
+frontend/dist/
+
+# CMake build output
+backend/build/
+CMakeFiles/
+CMakeCache.txt
+
+# Local database configuration and environment variables
+backend/config.json
+.env
+.env.*
+!.env.example
+
+# Local IDE and operating system files
+.DS_Store
+Thumbs.db

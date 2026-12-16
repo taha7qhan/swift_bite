@@ -1,0 +1,9 @@
+import { Link } from 'react-router-dom'
+import { Minus, Plus, Trash2 } from 'lucide-react'
+import { useCart } from '../context/CartContext'
+
+export default function Cart() {
+  const { items, subtotal, deliveryFee, total, updateQuantity, removeItem } = useCart()
+  if (!items.length) return <section className="empty page-space"><div className="empty-icon">🛍</div><h1>Your cart is waiting.</h1><p>Add something delicious and it will appear here.</p><Link className="primary-button" to="/menu">Browse the menu</Link></section>
+  return <section className="section page-space"><div className="page-intro compact"><span className="eyebrow">Your order</span><h1>Ready when <em>you are.</em></h1></div><div className="cart-layout"><div className="cart-list">{items.map(item => <div className="cart-item" key={item.id}><img src={item.image_url} alt="" /><div className="cart-item-info"><h3>{item.name}</h3><p>PKR {item.price.toLocaleString()} each</p><div className="quantity"><button onClick={() => updateQuantity(item.id, item.quantity - 1)}><Minus size={15} /></button><span>{item.quantity}</span><button onClick={() => updateQuantity(item.id, item.quantity + 1)}><Plus size={15} /></button></div></div><strong>PKR {(item.price * item.quantity).toLocaleString()}</strong><button className="icon-button" onClick={() => removeItem(item.id)} aria-label={`Remove ${item.name}`}><Trash2 size={18} /></button></div>)}</div><aside className="summary"><h2>Order summary</h2><div><span>Subtotal</span><strong>PKR {subtotal.toLocaleString()}</strong></div><div><span>Delivery</span><strong>PKR {deliveryFee.toLocaleString()}</strong></div><hr /><div className="grand-total"><span>Total</span><strong>PKR {total.toLocaleString()}</strong></div><Link className="primary-button full" to="/checkout">Continue to checkout</Link></aside></div></section>
+}

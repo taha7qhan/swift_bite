@@ -1,0 +1,4 @@
+export default function Info({ type }) {
+  const contact = type === 'contact'
+  return <section className="section page-space info-page"><span className="eyebrow">{contact ? 'Get in touch' : 'Our story'}</span><h1>{contact ? <>We’re here to <em>help.</em></> : <>Food made with <em>feeling.</em></>}</h1><p>{contact ? 'Questions about an order, feedback for our kitchen, or just want to say hello? Our team is ready.' : 'SwiftBite started with a simple idea: restaurant-quality food should fit into real life. We work with local cooks and trusted suppliers to make every order worth looking forward to.'}</p>{contact && <div className="contact-grid"><div><strong>Call us</strong><p>+92 300 1234567</p></div><div><strong>Email us</strong><p>hello@swiftbite.pk</p></div><div><strong>Hours</strong><p>Every day, 11 AM – midnight</p></div></div>}</section>
+}

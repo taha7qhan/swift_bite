@@ -1,0 +1,8 @@
+import { ArrowRight, Clock3, ShieldCheck, Star } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import FoodCard from '../components/FoodCard'
+import { fallbackMenu } from '../data/menu'
+
+export default function Home() {
+  return <><section className="hero"><div className="hero-copy"><span className="eyebrow">Good Food. Fast Delivery.</span><h1>Delicious food,<br /><em>delivered</em> to your door.</h1><p>From sizzling grills to comfort food classics, discover your next favorite meal made fresh and delivered with care.</p><Link className="primary-button" to="/menu">Explore the menu <ArrowRight size={18} /></Link><div className="trust-row"><span><Clock3 size={18} /> 30 min average</span><span><ShieldCheck size={18} /> Freshly prepared</span></div></div><div className="hero-art"><div className="hero-circle"></div><img src={fallbackMenu[0].image_url} alt="Signature SwiftBite burger" /></div></section><section className="section"><div className="section-heading"><div><span className="eyebrow">Made for sharing</span><h2>Fan favorites</h2></div><Link to="/menu" className="text-link">View full menu <ArrowRight size={16} /></Link></div><div className="food-grid">{fallbackMenu.slice(0, 4).map(item => <FoodCard key={item.id} item={item} onDetails={() => {}} />)}</div></section><section className="promo"><div><span className="eyebrow">This week only</span><h2>Family dinner, sorted.</h2><p>Get 15% off orders over PKR 2,500. More food, more smiles.</p><Link className="light-button" to="/menu">Order a feast <ArrowRight size={17} /></Link></div><div className="promo-stars"><Star fill="currentColor" /><Star fill="currentColor" /><Star fill="currentColor" /></div></section></>
+}
